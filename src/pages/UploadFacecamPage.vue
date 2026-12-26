@@ -6,6 +6,7 @@
         <p class="subtitle">Upload your facecam photo for better photo matching</p>
       </div>
 
+      <UploadProgress v-if="accepted" :upload="accepted" @ready="completeFacecam" />
       <BaseForm 
         :isLoading="isLoading" 
         :error="error"
@@ -17,12 +18,12 @@
             v-model="formData.facecam"
             name="facecam"
             label="Facecam Photo"
-            accept="image/*"
+            :accept="uploadPipelineV2 ? 'image/jpeg,image/png' : 'image/*'"
             :required="true"
             :error="errors.facecam"
             helpText="Upload a clear photo of your face (max 1MB)"
             dragText="Click to upload or drag and drop your facecam photo"
-            acceptText="JPG, PNG, GIF, WebP"
+            :acceptText="uploadPipelineV2 ? 'JPG, PNG' : 'JPG, PNG, GIF, WebP'"
             :maxSize="1024 * 1024"
             @change="handleFacecamChange"
           />
@@ -88,7 +89,9 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '../stores/user';
-import { apiService } from '../services/api';
+import { apiService, uploadPipelineV2 } from '../services/api';
+import UploadProgress from '../components/UploadProgress.vue';
+import { useAcceptedUpload } from '../composables/useAcceptedUpload';
 import { ApiException } from '../services/api';
 import { useNotification } from '../composables/useNotification';
 import BaseForm from '../components/BaseForm.vue';
@@ -99,6 +102,7 @@ import type { UploadFacecamRequest } from '../types/apiContracts';
 const router = useRouter();
 const userStore = useUserStore();
 const { showSuccess, showError } = useNotification();
+const { accepted, track } = useAcceptedUpload('facecam', () => userStore.currentUser?.id);
 
 // Form data
 const formData = ref<UploadFacecamRequest>({
@@ -188,7 +192,8 @@ const handleSubmit = async () => {
       userId: formData.value.userId,
     };
     
-    await apiService.upload.uploadFacecam(uploadData);
+    const response = await apiService.upload.uploadFacecam(uploadData);
+    if (track(response)) return;
     
     // Refresh currentUser to update has_facecam status
     try {
@@ -228,6 +233,16 @@ const handleSubmit = async () => {
     );
   } finally {
     isLoading.value = false;
+  }
+};
+
+const completeFacecam = async () => {
+  try {
+    await userStore.fetchCurrentUser();
+    if (userStore.currentUser?.has_facecam) await router.push('/profile');
+    else error.value = 'Facecam processed. Account update is pending; check status again shortly.';
+  } catch {
+    error.value = 'Facecam processed. Unable to refresh your account; check status again.';
   }
 };
 

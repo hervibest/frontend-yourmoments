@@ -372,7 +372,23 @@ export interface UploadFacecamRequest {
   userId: string;
 }
 
-export interface UploadResponse extends ApiResponse {}
+export interface UploadAsset { asset_type: 'PHOTO' | 'FACECAM'; asset_id: string; }
+export interface AcceptedUpload { upload_id: string; assets: UploadAsset[]; bulk_photo_id?: string; partial?: boolean; failed_count?: number; }
+export interface ModerationAsset extends UploadAsset {
+  moderation_id: string;
+  upload_id: string;
+  moderation_status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'INCONCLUSIVE' | 'FAILED';
+  reason_code?: string;
+  ai_status: 'NOT_STARTED' | 'PENDING' | 'COMPLETED' | 'FAILED';
+  created_at: string;
+  updated_at: string;
+}
+export interface ModerationBatch {
+  bulk_photo_id: string;
+  counts: { total: number; pending: number; approved: number; rejected: number; inconclusive: number; failed: number; ai_completed: number; ai_failed: number; };
+  assets: ModerationAsset[];
+}
+export interface UploadResponse extends ApiResponse<AcceptedUpload> {}
 
 // Transaction Service Types
 export interface TransactionItem {

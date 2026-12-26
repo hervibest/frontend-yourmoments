@@ -1,5 +1,7 @@
 # YourMoments Frontend
 
+See the [cross-repository application documentation](../be-yourmoments-backup/docs/application/README.md) for the API reference, architecture, business flows, and known contract differences. The reference follows current source where older setup examples differ.
+
 A modern, clean, and well-structured Vue.js frontend application for the YourMoments platform.
 
 ## 🚀 Features

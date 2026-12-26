@@ -53,6 +53,9 @@ import {
   UploadBulkPhotoRequest,
   UploadFacecamRequest,
   UploadResponse,
+  ModerationAsset,
+  ModerationBatch,
+  ApiResponse,
   
   // Transaction Service Types
   CreateTransactionRequest,
@@ -301,6 +304,12 @@ export const userProfileApi = {
 
 // Photo Service API
 export const photoServiceApi = {
+  getModerationAsset: (type: string, id: string): Promise<ApiResponse<ModerationAsset>> =>
+    apiCall(() => photoApi.get(`/api/moderation/assets/${encodeURIComponent(type)}/${encodeURIComponent(id)}`)),
+  getModerationBatch: (id: string, page = 1): Promise<ApiResponse<ModerationBatch>> =>
+    apiCall(() => photoApi.get(`/api/moderation/batches/${encodeURIComponent(id)}`, { params: { page, size: 50 } })),
+  getPrivateFile: (key: string): Promise<Blob> =>
+    apiCall(() => photoApi.get('/api/photo/', { params: { fileKey: key }, responseType: 'blob' })),
   // Explore API
   getExplore: (params?: GetExploreRequest): Promise<GetExploreResponse> =>
     apiCall(() => photoApi.get('/api/explore', { params })),
@@ -360,6 +369,11 @@ export const photoServiceApi = {
     apiCall(() => photoApi.get(`/api/photo/${bulkPhotoId}`)),
 };
 
+export const uploadPipelineV2 = import.meta.env.VITE_UPLOAD_PIPELINE_VERSION === 'v2';
+const uploadHeaders = {
+  'Content-Type': 'multipart/form-data',
+  ...(uploadPipelineV2 ? { 'X-Upload-Pipeline-Version': 'v2' } : {}),
+};
 // Upload Service API
 export const uploadServiceApi = {
   // Single Photo Upload (for creators)
@@ -372,7 +386,7 @@ export const uploadServiceApi = {
     formData.append('description', data.description);
     
     return apiCall(() => uploadApi.post('/api/upload/single', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: uploadHeaders,
     }));
   },
 
@@ -391,7 +405,7 @@ export const uploadServiceApi = {
     formData.append('description', data.description);
     
     return apiCall(() => uploadApi.post('/api/upload/bulk', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: uploadHeaders,
     }));
   },
 
@@ -402,7 +416,7 @@ export const uploadServiceApi = {
     formData.append('userId', data.userId);
     
     return apiCall(() => uploadApi.post('/api/upload/facecam/single', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+      headers: uploadHeaders,
     }));
   },
 };

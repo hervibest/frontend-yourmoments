@@ -89,7 +89,7 @@
               >
                 <div class="photo-image">
                   <img 
-                    :src="photo.url" 
+                    :src="originals[photo.photo_id]"
                     :alt="photo.title"
                     @error="handleImageError"
                   />
@@ -234,7 +234,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
+import { privateFileKey } from '../services/privateFile';
 import { useRouter, useRoute } from 'vue-router';
 import { useUserStore } from '../stores/user';
 import { apiService } from '../services/api';
@@ -252,6 +253,13 @@ const { showSuccess, showError } = useNotification();
 // Reactive data
 const transaction = ref<TransactionDetailResponse | null>(null);
 const isLoading = ref(false);
+const originals = ref<Record<string, string>>({});
+let disposed = false;
+const releaseOriginals = () => {
+  Object.values(originals.value).forEach(url => URL.revokeObjectURL(url));
+  originals.value = {};
+};
+onBeforeUnmount(() => { disposed = true; releaseOriginals(); });
 const error = ref<string | null>(null);
 
 // Review modal state
@@ -292,6 +300,18 @@ const loadTransactionDetail = async () => {
   try {
     const response = await apiService.transaction.getTransactionDetail(transactionId);
     transaction.value = response.data;
+    releaseOriginals();
+    for (const detail of response.data?.transaction_detail_response || []) {
+      for (const photo of detail.photos) {
+        try {
+          const blob = await apiService.photo.getPrivateFile(privateFileKey(photo.url));
+          if (disposed) return;
+          originals.value[photo.photo_id] = URL.createObjectURL(blob);
+        } catch {
+          if (!disposed) showError('Original unavailable', 'Unable to load this private photo. Please refresh and try again.', 5000);
+        }
+      }
+    }
   } catch (err: any) {
     error.value = err.message || 'Gagal memuat detail transaksi';
     showError(
@@ -372,7 +392,9 @@ const handleImageError = (event: Event) => {
 const downloadPhoto = (photo: TransactionPhoto) => {
   // Create download link
   const link = document.createElement('a');
-  link.href = photo.url;
+  const url = originals.value[photo.photo_id];
+  if (!url) { showError('Original unavailable', 'Please refresh and try again.', 5000); return; }
+  link.href = url;
   link.download = photo.file_name;
   link.target = '_blank';
   document.body.appendChild(link);
@@ -388,7 +410,9 @@ const downloadPhoto = (photo: TransactionPhoto) => {
 
 const viewPhoto = (photo: TransactionPhoto) => {
   // Open photo in new tab
-  window.open(photo.url, '_blank');
+  const url = originals.value[photo.photo_id];
+  if (url) window.open(url, '_blank', 'noopener');
+  else showError('Original unavailable', 'Please refresh and try again.', 5000);
 };
 
 // Review methods

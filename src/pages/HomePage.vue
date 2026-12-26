@@ -1,58 +1,153 @@
 <template>
   <div class="home-page">
-    <!-- Hero Section -->
-    <div class="hero-section">
-      <div class="hero-background">
-        <div class="gradient-overlay"></div>
-        <div class="floating-elements">
-          <div class="floating-photo photo-1">📸</div>
-          <div class="floating-photo photo-2">✨</div>
-          <div class="floating-photo photo-3">🎨</div>
-          <div class="floating-photo photo-4">🤖</div>
-        </div>
+    <!-- Main Banner Carousel -->
+    <div class="banner-carousel">
+      <div class="carousel-track" :style="{ transform: `translateX(-${currentSlide * 100}%)` }">
+        <!-- Slide 1: Hero utama -->
+        <section class="carousel-slide slide-1">
+          <div class="hero-background">
+            <div class="gradient-overlay"></div>
+            <div class="floating-elements">
+              <div class="floating-photo photo-1">📸</div>
+              <div class="floating-photo photo-2">✨</div>
+              <div class="floating-photo photo-3">🎨</div>
+              <div class="floating-photo photo-4">🤖</div>
+            </div>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-icon">🤖</span>
+              <span>AI Similarity Matching</span>
+            </div>
+            <h1 class="hero-title">
+              Abadikan Momen Terbaik Anda dengan
+              <span class="gradient-text">Yourmoments</span>
+            </h1>
+            <p class="hero-subtitle">
+              Temukan dan cocokkan foto terbaik dari para fotografer dengan profil Anda.
+              Teknologi AI kami melakukan similarity matching untuk menghadirkan momen berlari, rekreasi outdoor, hingga foto di pantai yang paling sesuai dengan Anda.
+            </p>
+            <div class="hero-actions">
+              <router-link to="/register" class="btn btn-primary">
+                <span class="btn-icon">🚀</span>
+                Mulai Gratis
+              </router-link>
+              <router-link to="/explore" class="btn btn-secondary">
+                <span class="btn-icon">👀</span>
+                Jelajahi Galeri
+              </router-link>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Momen Tersimpan</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">5K+</div>
+                <div class="stat-label">Pengguna Puas</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">Akurasi Kecocokan</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Momen berlari -->
+        <section class="carousel-slide slide-2">
+          <div class="slide-background bg-run"></div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-icon">🏃</span>
+              <span>Momen Berlari</span>
+            </div>
+            <h1 class="hero-title">
+              Tangkapan Terbaik di Setiap
+              <span class="gradient-text">Finish Line</span>
+            </h1>
+            <p class="hero-subtitle">
+              Dari maraton, fun run, hingga trail running. AI kami mencocokkan angle dan ekspresi Anda dari ribuan foto event lari.
+            </p>
+            <div class="hero-actions">
+              <router-link to="/explore" class="btn btn-primary">
+                <span class="btn-icon">👀</span>
+                Lihat Momen Lari
+              </router-link>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Rekreasi outdoor -->
+        <section class="carousel-slide slide-3">
+          <div class="slide-background bg-outdoor"></div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-icon">🏞️</span>
+              <span>Rekreasi Outdoor</span>
+            </div>
+            <h1 class="hero-title">
+              Setiap Perjalanan Punya
+              <span class="gradient-text">Cerita</span>
+            </h1>
+            <p class="hero-subtitle">
+              hiking, camping, atau road trip — temukan foto yang paling merekam suasana dan profil Anda di alam terbuka.
+            </p>
+            <div class="hero-actions">
+              <router-link to="/explore" class="btn btn-primary">
+                <span class="btn-icon">📷</span>
+                Jelajahi Outdoor
+              </router-link>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Momen di pantai -->
+        <section class="carousel-slide slide-4">
+          <div class="slide-background bg-beach"></div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-icon">🏖️</span>
+              <span>Momen di Pantai</span>
+            </div>
+            <h1 class="hero-title">
+              Sunset, Ombak &amp;
+              <span class="gradient-text">Kenangan</span>
+            </h1>
+            <p class="hero-subtitle">
+              Liburan pantai, watersport, atau sekadar bersantai — dapatkan foto terpilih yang paling cocok dengan wajah dan gaya Anda.
+            </p>
+            <div class="hero-actions">
+              <router-link to="/explore" class="btn btn-primary">
+                <span class="btn-icon">🌊</span>
+                Temukan Foto Pantai
+              </router-link>
+            </div>
+          </div>
+        </section>
       </div>
-      
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-icon">🤖</span>
-          <span>AI Similarity Matching</span>
-        </div>
-        
-        <h1 class="hero-title">
-          Abadikan Momen Terbaik Anda dengan
-          <span class="gradient-text">Yourmoments</span>
-        </h1>
-        
-        <p class="hero-subtitle">
-          Temukan dan cocokkan foto terbaik dari para fotografer dengan profil Anda. 
-          Teknologi AI kami melakukan similarity matching untuk menghadirkan momen berlari, rekreasi outdoor, hingga foto di pantai yang paling sesuai dengan Anda.
-        </p>
-        
-        <div class="hero-actions">
-          <router-link to="/register" class="btn btn-primary">
-            <span class="btn-icon">🚀</span>
-            Mulai Gratis
-          </router-link>
-          <router-link to="/explore" class="btn btn-secondary">
-            <span class="btn-icon">👀</span>
-            Jelajahi Galeri
-          </router-link>
-        </div>
-        
-        <div class="hero-stats">
-          <div class="stat">
-            <div class="stat-number">10K+</div>
-            <div class="stat-label">Momen Tersimpan</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">5K+</div>
-            <div class="stat-label">Pengguna Puas</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">99%</div>
-            <div class="stat-label">Akurasi Kecocokan</div>
-          </div>
-        </div>
+
+      <!-- Carousel controls -->
+      <button type="button" class="carousel-btn carousel-prev" aria-label="Slide sebelumnya" @click="prevSlide">
+        <span class="carousel-arrow">‹</span>
+      </button>
+      <button type="button" class="carousel-btn carousel-next" aria-label="Slide berikutnya" @click="nextSlide">
+        <span class="carousel-arrow">›</span>
+      </button>
+
+      <!-- Carousel dots -->
+      <div class="carousel-dots" role="tablist" aria-label="Pilih slide">
+        <button
+          v-for="(_, i) in totalSlides"
+          :key="i"
+          type="button"
+          role="tab"
+          :aria-selected="currentSlide === i"
+          :class="['carousel-dot', { active: currentSlide === i }]"
+          @click="goToSlide(i)"
+        >
+          <span class="sr-only">Slide {{ i + 1 }}</span>
+        </button>
       </div>
     </div>
 
@@ -205,17 +300,58 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '../stores/user';
 
 const router = useRouter();
 const userStore = useUserStore();
 
+const totalSlides = 4;
+const currentSlide = ref(0);
+let autoplayTimer: ReturnType<typeof setInterval> | null = null;
+const autoplayDelay = 6000;
+
+const nextSlide = () => {
+  currentSlide.value = (currentSlide.value + 1) % totalSlides;
+  resetAutoplay();
+};
+
+const prevSlide = () => {
+  currentSlide.value = currentSlide.value === 0 ? totalSlides - 1 : currentSlide.value - 1;
+  resetAutoplay();
+};
+
+const goToSlide = (index: number) => {
+  currentSlide.value = index;
+  resetAutoplay();
+};
+
+const startAutoplay = () => {
+  autoplayTimer = setInterval(() => {
+    currentSlide.value = (currentSlide.value + 1) % totalSlides;
+  }, autoplayDelay);
+};
+
+const resetAutoplay = () => {
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+  startAutoplay();
+};
+
 onMounted(() => {
-  // If user is already logged in, redirect to explore page
   if (userStore.isLoggedIn) {
     router.push('/explore');
+    return;
+  }
+  startAutoplay();
+});
+
+onUnmounted(() => {
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer);
   }
 });
 </script>
@@ -225,15 +361,73 @@ onMounted(() => {
   min-height: 100vh;
 }
 
-/* Hero Section */
-.hero-section {
+/* Main Banner Carousel */
+.banner-carousel {
   position: relative;
   min-height: 100vh;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  min-height: 100vh;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide {
+  position: relative;
+  min-width: 100%;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+}
+
+.carousel-slide .hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.slide-1 .hero-background {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+}
+
+.slide-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.slide-background.bg-run {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 50%, #0f766e 100%);
+}
+
+.slide-background.bg-outdoor {
+  background: linear-gradient(135deg, #2d5016 0%, #7cb342 40%, #558b2f 100%);
+}
+
+.slide-background.bg-beach {
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 40%, #90e0ef 100%);
+}
+
+.slide-2 .slide-background::after,
+.slide-3 .slide-background::after,
+.slide-4 .slide-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 2;
 }
 
 .hero-background {
@@ -468,6 +662,87 @@ onMounted(() => {
   font-weight: 500;
 }
 
+/* Carousel controls */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.carousel-prev {
+  left: 1.5rem;
+}
+
+.carousel-next {
+  right: 1.5rem;
+}
+
+.carousel-arrow {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.carousel-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Features Section */
 .features-section {
   padding: 8rem 2rem;
@@ -674,6 +949,27 @@ onMounted(() => {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .carousel-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .carousel-prev {
+    left: 0.75rem;
+  }
+
+  .carousel-next {
+    right: 0.75rem;
+  }
+
+  .carousel-arrow {
+    font-size: 2rem;
+  }
+
+  .carousel-dots {
+    bottom: 1.5rem;
+  }
+
   .hero-title {
     font-size: 2.5rem;
   }
@@ -734,6 +1030,14 @@ onMounted(() => {
 }
 
 @media (max-width: 480px) {
+  .carousel-prev {
+    left: 0.5rem;
+  }
+
+  .carousel-next {
+    right: 0.5rem;
+  }
+
   .hero-content {
     padding: 1rem;
   }

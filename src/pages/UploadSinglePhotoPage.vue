@@ -6,6 +6,7 @@
         <p class="subtitle">Share your special moments as a creator</p>
       </div>
 
+      <UploadProgress v-if="accepted" :upload="accepted" />
       <BaseForm 
         :isLoading="isLoading" 
         :error="error"
@@ -17,12 +18,12 @@
             v-model="formData.photo"
             name="photo"
             label="Photo"
-            accept="image/*"
+            :accept="uploadPipelineV2 ? 'image/jpeg,image/png' : 'image/*'"
             :required="true"
             :error="errors.photo"
             helpText="Upload a high-quality photo (max 1MB)"
             dragText="Click to upload or drag and drop your photo"
-            acceptText="JPG, PNG, GIF, WebP"
+            :acceptText="uploadPipelineV2 ? 'JPG, PNG' : 'JPG, PNG, GIF, WebP'"
             :maxSize="1024 * 1024"
             @change="handlePhotoChange"
           />
@@ -131,7 +132,9 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '../stores/user';
-import { apiService } from '../services/api';
+import { apiService, uploadPipelineV2 } from '../services/api';
+import UploadProgress from '../components/UploadProgress.vue';
+import { useAcceptedUpload } from '../composables/useAcceptedUpload';
 import { ApiException } from '../services/api';
 import { useNotification } from '../composables/useNotification';
 import BaseForm from '../components/BaseForm.vue';
@@ -143,6 +146,7 @@ import type { UploadSinglePhotoRequest } from '../types/apiContracts';
 const router = useRouter();
 const userStore = useUserStore();
 const { showSuccess, showError } = useNotification();
+const { accepted, track } = useAcceptedUpload('single', () => userStore.currentUser?.id);
 
 // Form data - using string for input fields, converting to numbers for API
 const formData = ref({
@@ -309,7 +313,8 @@ const handleSubmit = async () => {
       description: formData.value.description,
     };
     
-    await apiService.upload.uploadSinglePhoto(uploadData);
+    const response = await apiService.upload.uploadSinglePhoto(uploadData);
+    if (track(response)) return;
     
     // Show success notification
     showSuccess(

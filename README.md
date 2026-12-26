@@ -1,248 +1,93 @@
 # YourMoments Frontend
 
-A modern, clean, and well-structured Vue.js frontend application for the YourMoments platform.
+Vue 3 + TypeScript + Vite frontend application for the **YourMoments** photo marketplace platform with face-recognition matching, creator tools, push notifications, and Midtrans payments.
 
-## 🚀 Features
+## Features
 
-- **Modern Vue 3** with Composition API and TypeScript
-- **Clean Architecture** with separation of concerns
-- **Comprehensive Type Safety** with TypeScript
-- **Reusable Components** with consistent design system
-- **Form Validation** with real-time feedback
-- **State Management** with Pinia
-- **API Integration** with proper error handling
-- **Responsive Design** with mobile-first approach
-- **Unit Testing** with Vitest
-- **Code Quality** with ESLint and Prettier
+- **Authentication & Onboarding**: Email/username login, email/phone/Google OAuth registration, password reset, email verification, and mandatory facecam onboarding (`has_facecam` route guard).
+- **Buyer Marketplace**: Explore matched photos, photo detail modal, wishlist, favorites, shopping cart, discount-aware checkout preview, Midtrans Snap payment flow, purchase history, and reviews.
+- **Creator Studio**: Creator dashboard, single & bulk photo uploads (with price, GPS coordinates, description), discount management, wallet balance & transaction history, bank account management, and buyer reviews.
+- **Profile & Matching**: Profile editing, avatar/cover image uploads, and face-recognition similarity threshold settings.
+- **Push Notifications**: Firebase Cloud Messaging (FCM) with background service worker (`public/firebase-messaging-sw.js`) and foreground toast notifications.
 
-## 🏗️ Architecture
+## Documentation
 
-### Project Structure
-```
-src/
-├── components/          # Reusable UI components
-│   ├── BaseForm.vue
-│   ├── BaseInput.vue
-│   └── BaseButton.vue
-├── pages/              # Page components
-│   ├── HomePage.vue
-│   ├── LoginPage.vue
-│   ├── RegisterPage.vue
-│   ├── ProfilePage.vue
-│   └── ResetPasswordPage.vue
-├── stores/             # Pinia stores
-│   └── user.ts
-├── services/           # API services
-│   └── api.ts
-├── types/              # TypeScript type definitions
-│   ├── apiContracts.ts
-│   ├── validation.ts
-│   └── store.ts
-├── utils/              # Utility functions
-│   └── validation.ts
-├── router/            # Vue Router configuration
-│   └── index.js
-└── test/              # Test setup
-    └── setup.ts
-```
+Detailed documentation is available in the [`docs/`](./docs/) directory:
 
-### Key Design Principles
+- [Architecture Overview](./docs/architecture.md) — Tech stack, directory layout, 4-microservice setup, Pinia store, route guards, and Vercel deployment.
+- [Features & User Flows](./docs/features-and-flows.md) — Complete 22-route map and end-to-end buyer & creator journeys.
+- [API Integration Reference](./docs/api-integration.md) — Axios clients, interceptors, error handling, and all service endpoints.
+- [Third-Party Integrations & Env Vars](./docs/integrations.md) — Environment variables, Google Sign-In, Firebase FCM, and Midtrans.
+- [Components, Composables & Testing](./docs/components-and-testing.md) — Shared UI components, composables, validation, and Vitest setup.
 
-1. **Separation of Concerns**: Clear separation between UI, business logic, and data
-2. **Type Safety**: Comprehensive TypeScript coverage
-3. **Reusability**: Modular components and utilities
-4. **Error Handling**: Consistent error management across the application
-5. **Validation**: Client-side validation with user-friendly feedback
-6. **Testing**: Unit tests for critical functionality
+Existing integration guides in the repository root:
+- [Google Login Setup](./GOOGLE_LOGIN_SETUP.md)
+- [Midtrans Integration](./MIDTRANS_INTEGRATION.md)
+- [Firebase Notification Setup](./NOTIFICATION_SETUP.md)
 
-## 🛠️ Development Setup
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+- Node.js `>= 18.0.0`
+- npm
 
-### Installation
+### Installation & Development
 ```bash
 # Install dependencies
 npm install
 
-# Start development server
+# Start development server (default: http://localhost:3000)
 npm run dev
-
-# Run tests
-npm run test
-
-# Run tests with coverage
-npm run test:coverage
-
-# Build for production
-npm run build
 ```
 
 ### Environment Variables
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root (see [docs/integrations.md](./docs/integrations.md) for the full reference):
+
 ```env
+# Backend Microservices
 VITE_USER_SERVICE_URL=http://localhost:8003
-VITE_PHOTO_SERVICE_URL=http://localhost:8001
-VITE_UPLOAD_SERVICE_URL=http://localhost:8002
-VITE_TRANSACTION_SERVICE_URL=http://localhost:8005
+VITE_PHOTO_SERVICE_URL=http://localhost:8081
+VITE_UPLOAD_SERVICE_URL=http://localhost:8082
+VITE_TRANSACTION_SERVICE_URL=http://localhost:8083
+
+# App URL
+VITE_APP_URL=http://localhost:3000
+
+# Google Sign-In
+VITE_GOOGLE_CLIENT_ID=your_google_client_id
+
+# Firebase & FCM
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_DATABASE_URL=https://your_project.firebaseio.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+VITE_FIREBASE_VAPID_KEY=your_vapid_key
+
+# Midtrans (Client Key only — never expose Server Key in frontend)
+VITE_MIDTRANS_CLIENT_KEY=your_midtrans_client_key
+VITE_MIDTRANS_IS_PRODUCTION=false
 ```
 
-## 🧩 Components
+## Available Scripts
 
-### Base Components
-- **BaseForm**: Form wrapper with loading states and error handling
-- **BaseInput**: Input field with validation and error display
-- **BaseButton**: Button component with variants and loading states
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite dev server on port `3000` |
+| `npm run build` | Type-check (`vue-tsc`) and build production bundle to `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run test` | Run Vitest unit tests |
+| `npm run test:ui` | Run Vitest with interactive UI |
+| `npm run test:coverage` | Run unit tests with coverage report |
+| `npm run type-check` | Run `vue-tsc --noEmit` |
+| `npm run lint` | Run ESLint with `--fix` |
 
-### Pages
-- **HomePage**: Landing page with features overview
-- **LoginPage**: User authentication with email/username
-- **RegisterPage**: User registration with validation
-- **ProfilePage**: User profile management with image upload
-- **ResetPasswordPage**: Password reset functionality
+## Deployment
 
-## 🔧 API Integration
+The project includes [`vercel.json`](./vercel.json) configured with SPA rewrites, COOP/COEP headers for Google Sign-In popups, and cache/scope headers for `/firebase-messaging-sw.js`.
 
-### Service Layer
-The application uses a centralized API service with:
-- **Automatic token management**
-- **Request/response interceptors**
-- **Error handling and transformation**
-- **Type-safe API calls**
-
-### API Endpoints
-- **Authentication**: Login, logout, current user
-- **Registration**: Email, phone, Google OAuth
-- **Profile Management**: Get, update, image upload
-- **Password Reset**: Request, validate, reset
-- **Email Verification**: Resend, verify
-
-## ✅ Validation
-
-### Form Validation
-- **Real-time validation** with user feedback
-- **Comprehensive rules** for all input types
-- **Custom validation patterns** for specific requirements
-- **Accessible error messages**
-
-### Validation Rules
-- **Email**: RFC-compliant email validation
-- **Password**: Strong password requirements
-- **Username**: Alphanumeric with length constraints
-- **Phone**: International phone number format
-- **Birth Date**: ISO date format validation
-
-## 🧪 Testing
-
-### Test Structure
-- **Unit Tests**: Component and utility testing
-- **Integration Tests**: Store and API testing
-- **Mocking**: Comprehensive API mocking
-- **Coverage**: Code coverage reporting
-
-### Running Tests
-```bash
-# Run all tests
-npm run test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with UI
-npm run test:ui
-
-# Generate coverage report
-npm run test:coverage
-```
-
-## 🎨 Styling
-
-### Design System
-- **Consistent color palette**
-- **Typography scale**
-- **Spacing system**
-- **Component variants**
-- **Responsive breakpoints**
-
-### CSS Architecture
-- **Scoped styles** for component isolation
-- **CSS custom properties** for theming
-- **Mobile-first responsive design**
-- **Accessibility considerations**
-
-## 🚀 Deployment
-
-### Build Process
-```bash
-# Production build
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-### Environment Configuration
-- **Development**: Hot reload with Vite
-- **Production**: Optimized bundle with tree shaking
-- **Environment variables**: Service URL configuration
-
-## 📱 Features
-
-### User Authentication
-- ✅ Email/username login
-- ✅ User registration
-- ✅ Password reset
-- ✅ Email verification
-- ✅ Google OAuth (ready for integration)
-
-### Profile Management
-- ✅ View profile information
-- ✅ Update profile details
-- ✅ Upload profile images
-- ✅ Upload cover images
-- ✅ Similarity settings
-
-### User Experience
-- ✅ Responsive design
-- ✅ Loading states
-- ✅ Error handling
-- ✅ Form validation
-- ✅ Navigation guards
-- ✅ Token management
-
-## 🔒 Security
-
-### Security Features
-- **Token-based authentication**
-- **Automatic token refresh**
-- **Secure API communication**
-- **Input validation and sanitization**
-- **XSS protection**
-
-## 📈 Performance
-
-### Optimization Features
-- **Lazy loading** for route components
-- **Code splitting** for better performance
-- **Tree shaking** for smaller bundles
-- **Efficient state management**
-- **Optimized API calls**
-
-## 🤝 Contributing
-
-### Code Standards
-- **TypeScript** for type safety
-- **ESLint** for code quality
-- **Prettier** for code formatting
-- **Conventional commits** for git messages
-
-### Development Workflow
-1. Create feature branch
-2. Implement changes with tests
-3. Run linting and tests
-4. Submit pull request
-
-## 📄 License
+## License
 
 This project is part of the YourMoments platform and follows the same licensing terms.
